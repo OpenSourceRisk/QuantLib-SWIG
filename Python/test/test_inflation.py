@@ -116,7 +116,6 @@ def build_inflation_term_structure(
         zero_coupon_swaps_data,
         inflation_index,
         interpolation,
-        observation_lag=OBSERVATION_LAG,
         include_seasonality=False):
     helpers = [create_inflation_swap_helper(reference_date,
                                             x,
@@ -126,7 +125,6 @@ def build_inflation_term_structure(
     cpi_term_structure = ql.PiecewiseZeroInflation(
         reference_date,
         inflation_index.lastFixingDate(),
-        observation_lag,
         inflation_index.frequency(),
         DAY_COUNTER,
         helpers)
